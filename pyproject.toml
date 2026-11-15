@@ -59,6 +59,7 @@ Documentation = "https://github.com/username/pl-toolkit#readme"
 timesheet-review = "timesheet_review:main"
 pdf-parser = "pdf_parser:main"
 csv-converter = "csv_converter:main"
+timesheet-gaps = "timesheet_gaps:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pages"]
@@ -66,6 +67,7 @@ only-include = [
     "timesheet_review.py",
     "pdf_parser.py",
     "csv_converter.py",
+    "timesheet_gaps.py",
     "homepage.py",
     "pages",
 ]

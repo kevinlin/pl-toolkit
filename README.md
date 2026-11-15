@@ -55,6 +55,20 @@ timesheet-review input/202502_ZE\ TimeSheet_OpHours.xlsx
 python timesheet_review.py input/202502_ZE\ TimeSheet_OpHours.xlsx
 ```
 
+#### Weekly Timesheet Gaps Chart
+Plots target minus booked hours per person and day as a PNG. By default it covers last Monday to Friday.
+```bash
+# Using the installed console script (last Mon-Fri)
+timesheet-gaps input/202611_ZE_TimeSheet.xlsx output/2026-W45_timesheet_gaps.png
+
+# Pick the days explicitly
+timesheet-gaps input/202611_ZE_TimeSheet.xlsx output/gaps.png --days Nov-02,Nov-03,Nov-04,Nov-05,Nov-06
+
+# Or directly with Python
+python timesheet_gaps.py input/202611_ZE_TimeSheet.xlsx output/2026-W45_timesheet_gaps.png
+```
+Run it with the export for the month that week falls in. In the first days of a month, the previous week's dates that fall in the previous month are only in that month's export.
+
 #### PDF Document Processing
 ```bash
 # Using the installed console script
@@ -81,6 +95,7 @@ python csv_converter.py
 pl-toolkit/
 ├── homepage.py              # Main Streamlit application entry point
 ├── timesheet_review.py      # Core timesheet processing logic
+├── timesheet_gaps.py        # Weekly timesheet gaps chart (PNG)
 ├── pdf_parser.py           # PDF document parsing utilities
 ├── csv_converter.py        # CSV data conversion tools
 ├── pages/                 # Streamlit pages
